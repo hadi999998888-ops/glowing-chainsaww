@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>Hazard Studio — Premium Access</title>
+<style>
+:root{--bg:#080a0f;--panel:#111722;--panel2:#151e2b;--line:#283446;--gold:#e5bd70;--muted:#9aa8bb;--text:#f4f6fa;--red:#e46d63}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263247 0,#0a0d14 48%,var(--bg) 100%);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{max-width:1120px;margin:auto;padding:24px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.5px}.brand span,.gold{color:var(--gold)}.tag{font-size:11px;color:var(--muted);letter-spacing:2px}
+main{max-width:1120px;margin:auto;padding:28px 20px 70px}.hero{padding:28px 4px 18px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.04;margin:12px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.7}
+.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 18px}.tabs button,button{border:1px solid var(--line);background:#121925;color:var(--text);border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;transition:.18s}.tabs button:hover,button:hover{border-color:var(--gold);transform:translateY(-1px)}.tabs .active,button.primary{background:linear-gradient(135deg,#f0d18f,#c99a4e);color:#17130c;border-color:transparent}.panel{background:linear-gradient(145deg,#141d2aee,#0f151fee);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,28px);box-shadow:0 18px 55px #0005}.hide{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.tile{background:#0d131d;border:1px solid #273447;border-radius:16px;padding:19px}.tile h3{margin:0 0 8px}.price{font-size:27px;color:var(--gold);font-weight:900;margin:12px 0}.muted,small{color:var(--muted)}input{width:100%;padding:13px 14px;margin:8px 0 13px;background:#090e16;color:white;border:1px solid #2b394d;border-radius:11px;outline:none}input:focus{border-color:var(--gold)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row input{flex:1;min-width:190px}.status{margin-top:12px;line-height:1.6;color:var(--gold);overflow-wrap:anywhere}.product a{color:var(--gold);text-decoration:none;font-weight:800}.product a:hover{text-decoration:underline}.section-title{margin:0 0 8px}.notice{border:1px solid #7e633b;background:#c99a4e12;padding:14px;border-radius:13px;color:#e8d2a9;line-height:1.55}.danger{color:var(--red)}footer{text-align:center;color:#68778b;padding:25px;font-size:12px}
+label{display:block;color:#bdc7d5;font-size:13px;margin-top:8px}.check{display:flex;align-items:center;gap:10px}.check input{width:auto;margin:0}
+@media(max-width:600px){header{padding:18px 16px}.tag{display:none}main{padding:18px 14px 50px}.row button{width:100%}.tabs button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="brand">HAZARD <span>STUDIO</span></div><div class="tag">PREMIUM DIGITAL ACCESS</div></header>
+<main>
+<section class="hero"><div class="eyebrow">PRIVATE ACCESS • DIGITAL CATALOG</div><h1>Твой доступ.<br><span class="gold">Твои возможности.</span></h1><p>Единая платформа Hazard Studio для доступа к цифровым панелям и материалам. Активируйте лицензионный ключ, чтобы открыть каталог.</p></section>
+<nav class="tabs">
+<button class="active" data-page="catalog">🗂 Каталог</button><button data-page="keys">🔑 Тарифы</button><button data-page="profile">👤 Профиль</button><button data-page="connect">🔗 Telegram</button><button id="manageButton" class="hide" data-page="manage">⚙️ Управление</button>
+</nav>
+<section id="catalog" class="panel">
+<h2 class="section-title">Каталог материалов</h2><p class="muted">Введите ключ, полученный от владельца, или восстановите доступ на этом устройстве.</p>
+<div class="row"><input id="key" autocomplete="off" placeholder="HZ-XXXXXXXXXXXXXXX"><button class="primary" id="activate">Активировать доступ</button></div>
+<p id="message" class="status" aria-live="polite"></p><div id="products" class="grid"><div class="tile muted">Сначала активируйте ключ, чтобы увидеть каталог.</div></div>
+</section>
+<section id="keys" class="panel hide"><h2>Покупка доступа</h2>
+<p class="muted">Каждый товар имеет собственную цену. Покупка и проверка оплаты проходят в Telegram.</p>
+<div class="notice">Откройте Telegram-бота, выберите товар, переведите указанную сумму и отправьте чек. После проверки администратор выдаст доступ к выбранному товару.</div>
+<p style="margin-top:16px"><a id="buyBotLink" href="https://t.me/RamazanStudiobot" target="_blank" rel="noopener" class="gold">Перейти в Telegram-бот ↗</a></p>
+<div id="publicProducts" class="grid"></div></section>
+<section id="connect" class="panel hide"><h2>Привязка Telegram</h2>
+<p class="muted">Для защиты от перепродажи доступ работает только с Telegram-аккаунтом, которому его выдал владелец.</p>
+<button class="primary" id="connectTelegram">🔗 Привязать Telegram через бота</button>
+<p id="connectStatus" class="status"></p></section>
+<section id="profile" class="panel hide"><h2>Профиль устройства</h2><p class="muted">Имя и аватар сохраняются только в этом браузере.</p><label>Отображаемое имя</label><input id="nick" maxlength="40" placeholder="Ваш ник"><label>Ссылка на аватар</label><input id="avatar" type="url" placeholder="https://..."><button class="primary" id="save">Сохранить профиль</button><p id="saved" class="status"></p><div class="notice" style="margin-top:16px">ID устройства: <span id="deviceView" class="gold"></span><br><small>Не очищайте данные браузера, если хотите сохранить привязку этого устройства.</small></div></section>
+<section id="manage" class="panel hide"><h2>Панель владельца</h2><p class="muted">Управление каталогом и выпуском лицензий.</p><input id="secret" type="password" autocomplete="current-password" placeholder="ADMIN_SECRET"><button class="primary" id="login">Войти в панель</button><p id="adminMsg" class="status"></p>
+<div id="tools" class="hide">
+<div class="tile" style="margin-top:18px"><h3>＋ Опубликовать материал</h3><label>Название товара</label><input id="pname" maxlength="100" placeholder="Название панели или материала"><label>Цена товара в рублях</label><input id="pprice" type="number" min="100" max="150" value="120"><label>Срок доступа в днях (0 — навсегда)</label><input id="pdays" type="number" min="0" max="36500" value="0"><label>Файл (до 50 МБ)</label><input id="upload" type="file"><button class="primary" id="publish">Опубликовать в каталоге</button></div>
+<div class="tile" style="margin-top:14px"><h3>🔐 Персональные доступы</h3><p class="muted">Ключи автоматически создаются после подтверждения чека. Каждый ключ привязан к конкретному товару и Telegram ID покупателя.</p></div>
+<div class="tile" style="margin-top:14px"><h3>📋 Последние ключи</h3><button id="refreshKeys">Обновить список</button><div id="keyList" class="status"></div></div>
+</div></section>
+</main><footer>HAZARD STUDIO · SECURE LICENSE SYSTEM</footer>
+<script>
+const $=id=>document.getElementById(id);
+const pages=['catalog','keys','profile','connect','manage'];
+document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===btn));pages.forEach(p=>$(p).classList.toggle('hide',p!==btn.dataset.page));}));
+function deviceId(){let id=localStorage.getItem('hz_device_id');if(!id){id=(crypto.randomUUID?crypto.randomUUID():('dev-'+Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem('hz_device_id',id)}return id}
+const device=deviceId();$('deviceView').textContent=device.slice(0,8)+'…'+device.slice(-5);
+let secret='';
+async function req(url,opt={}){const r=await fetch(url,opt);let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.detail||d.message||'Ошибка запроса');return d}
+function licenseHeaders(){return {'X-License-Key':localStorage.getItem('hz_license_key')||'','X-Device-ID':device,'X-Tg-Session':localStorage.getItem('hz_tg_session')||''}}
+function showProducts(items){$('products').innerHTML=items.length?items.map(p=>`<div class="tile product"><h3>${escapeHtml(p.name)}</h3><a target="_blank" rel="noopener" href="/files/${encodeURIComponent(p.file)}?license_key=${encodeURIComponent(localStorage.getItem('hz_license_key')||'')}&device_id=${encodeURIComponent(device)}&session=${encodeURIComponent(localStorage.getItem('hz_tg_session')||'')}">Открыть материал ↗</a></div>`).join(''):'<div class="tile muted">Каталог пока пуст. Загляните позже.</div>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadProducts(){const key=localStorage.getItem('hz_license_key');if(!key){$('products').innerHTML='<div class="tile muted">Активируйте ключ, чтобы открыть каталог.</div>';return}try{showProducts(await req('/api/products',{headers:licenseHeaders()}))}catch(e){localStorage.removeItem('hz_license_key');$('products').innerHTML='<div class="tile muted">Доступ не подтверждён. Активируйте ключ снова.</div>';$('message').textContent=e.message}}
+$('activate').onclick=async()=>{const key=$('key').value.trim();if(!key){$('message').textContent='Введите ключ доступа.';return}const btn=$('activate');btn.disabled=true;btn.textContent='Проверяем…';try{const d=await req('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,device_id:device,session:localStorage.getItem('hz_tg_session')||''})});localStorage.setItem('hz_license_key',key.toUpperCase());$('message').textContent=d.message;showProducts(d.products||[])}catch(e){$('message').textContent=e.message}finally{btn.disabled=false;btn.textContent='Активировать доступ'}};
+$('save').onclick=()=>{localStorage.setItem('hz_nick',$('nick').value.trim());localStorage.setItem('hz_avatar',$('avatar').value.trim());$('saved').textContent='Профиль сохранён на этом устройстве.'};
+$('nick').value=localStorage.getItem('hz_nick')||'';$('avatar').value=localStorage.getItem('hz_avatar')||'';
+$('login').onclick=async()=>{secret=$('secret').value;try{await req('/api/admin/check',{headers:{'X-Admin-Token':secret}});$('tools').classList.remove('hide');$('manageButton').classList.remove('hide');$('adminMsg').textContent='Доступ владельца подтверждён.';await refreshKeys()}catch(e){$('adminMsg').textContent=e.message}};
+$('publish').onclick=async()=>{const f=$('upload').files[0];if(!f){$('adminMsg').textContent='Выберите файл.';return}const fd=new FormData();fd.append('name',$('pname').value);fd.append('price',$('pprice').value);fd.append('days',$('pdays').value);fd.append('file',f);try{const d=await req('/api/admin/products',{method:'POST',headers:{'X-Admin-Token':secret},body:fd});$('adminMsg').textContent=d.message;$('pname').value='';$('upload').value='';await loadProducts()}catch(e){$('adminMsg').textContent=e.message}};
+async function refreshKeys(){try{const list=await req('/api/admin/keys',{headers:{'X-Admin-Token':secret}});$('keyList').innerHTML=list.length?list.map(k=>`<div style="border-top:1px solid #293446;padding:10px 0"><b>${escapeHtml(k.code)}</b> · ${k.product||'Персональный доступ'}<br><small>${k.uses}/${k.max_uses} активаций · ${k.days===0?'Без срока':k.days+' дн.'}</small></div>`).join(''):'Ключей пока нет.'}catch(e){$('keyList').textContent=e.message}}
+$('refreshKeys').onclick=refreshKeys;
+$('buyBotLink').href='https://t.me/RamazanStudiobot';
+
+async function loadPublicProducts(){try{const ps=await req('/api/public/products');$('publicProducts').innerHTML=ps.length?ps.map(p=>`<div class="tile"><h3>${escapeHtml(p.name)}</h3><div class="price">${p.price} ₽</div><div class="muted">${p.days===0?'Навсегда':p.days+' дней доступа'}</div></div>`).join(''):'<div class="tile muted">Каталог пока пуст.</div>'}catch(e){$('publicProducts').textContent='Не удалось загрузить каталог: '+e.message}}
+$('connectTelegram').onclick=async()=>{try{const d=await req('/api/connect/start',{method:'POST'});$('connectStatus').textContent='Откройте бота и нажмите Start. Ожидаем подтверждение…';window.open(d.url,'_blank');let tries=0;const timer=setInterval(async()=>{tries++;try{const s=await req('/api/connect/status?code='+encodeURIComponent(d.code));if(s.connected){localStorage.setItem('hz_tg_session',s.session);$('connectStatus').textContent='✅ Telegram привязан. Теперь можно активировать ключ.';clearInterval(timer)}}catch(e){}if(tries>90)clearInterval(timer)},2000)}catch(e){$('connectStatus').textContent=e.message}};
+loadProducts();loadPublicProducts();
+</script>
+</body></html>
